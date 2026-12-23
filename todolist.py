@@ -10,7 +10,8 @@ while True:
     print("1. Add a task")
     print("2. Delete a task")
     print("3. Show tasks")
-    print("4. Exit")
+    print("4. Edit Task")
+    print("5. Exit")
 
     option = int(input("Choose an option: "))
 
@@ -55,9 +56,37 @@ while True:
         else:
             for i in range(len(todolist)):
                 print(i + 1, "_", todolist[i])
-
+                
+    #edit a task
+    elif option == 4 :
+        if len(todolist) != 0:
+            
+            for i in range(len(todolist)):
+                print(i + 1, "_", todolist[i])
+            
+            edit_task = int(input("Select the task you want to edit:"))
+            if 1 <= edit_task <= len(todolist):
+                new_task = input(f"{todolist[edit_task - 1]} to : ")
+                
+                if new_task:
+                    todolist[edit_task - 1] = new_task
+                    print("Task edit successfully!")
+                    
+                else:
+                    print("Please enter the input correctly!")
+                            
+            else:
+                print("Invalid task number!")
+                
+            for i in range(len(todolist)):
+                print(i + 1, "_", todolist[i]) 
+                
+        else:                      
+            print("List is empty!")
+        
+        
     # Exit the program
-    elif option == 4:
+    elif option == 5:
         print("Goodbye!")
         break
 
