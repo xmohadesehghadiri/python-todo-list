@@ -17,8 +17,13 @@ while True:
     # Add a new task
     if option == 1:
         add_task = input("Enter your task: ")
-        todolist.append(add_task)
-        print("Task added successfully!")
+        add_task = add_task.strip()
+        
+        if len(add_task) > 0 :
+            todolist.append(add_task)
+            print("Task added successfully!")
+        else:
+            print("Please enter the input correctly!")    
 
     # Delete a task
     elif option == 2:
